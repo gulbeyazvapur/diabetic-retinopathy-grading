@@ -1,0 +1,7 @@
+# Ek deney: ResNet50 + Focal Loss (R-FL), eğitim kümesi az temsil edilen evrelerden (1, 3, 4)
+# en fazla 500 yeni EyePACS görüntüsüyle genişletilmiş. Doğrulama (180) ve iç test (180) pilotla aynı.
+# Eğitim ayarları pilot1200 / course_full_matrix ile BİREBİR aynıdır; yalnızca çıktı klasörü farklı.
+extends: pilot1200.yaml
+
+paths:
+  output: outputs/course_rfl_expanded

@@ -1,0 +1,28 @@
+# Ders projesi pilotu: EyePACS 2015'ten 600 hasta / 1.200 görüntü, sabit 420/90/90 hasta bölmesi.
+# Bölme scripts/make_pilot1200.py ile üretildi (seed 42) ve burada birebir uygulanır.
+# R-CE ve R-CORAL aynı görüntüleri, bölmeleri, ön işlemeyi ve eğitim ayarlarını kullanır;
+# yalnızca kayıp/çıkış katmanı farklıdır. APTOS 2019 yalnızca bağımsız dış testtir.
+extends: base.yaml
+
+paths:
+  output: outputs/pilot1200
+
+data:
+  eyepacs_labels: outputs/pilot1200/manifests/trainLabels_pilot1200.csv
+  eyepacs_images: C:/dr_data/raw/eyepacs/train
+  # APTOS: train.csv'den sabit tohumla evre oranına göre seçilmiş 500 görüntü (scripts/make_aptos500.py)
+  aptos_labels: outputs/pilot1200/manifests/aptos500_selection.csv
+  aptos_images: C:/dr_data/raw/aptos/train_images
+  cache_dir: C:/dr_data/processed/pilot1200
+  fixed_split_csv: outputs/pilot1200/manifests/pilot1200_split.csv
+  workers: 8
+
+train:
+  num_workers: 4
+  # Erken durdurma: doğrulama kaybı 5 epoch üst üste en iyi değerini geçemezse dur
+  # (eğitim kaybı düşerken doğrulama kaybının kötüleşmesi = aşırı öğrenme).
+  early_stopping_metric: val_loss
+  early_stopping_patience: 5
+  early_stopping_min_delta: 0.0
+  # Checkpoint seçimi değişmedi: doğrulama MAE en düşük epoch, eşitlikte doğrulama QWK.
+  selection_metric: mae

@@ -1,0 +1,11 @@
+[project]
+name = "drgrade"
+version = "0.1.0"
+description = "Açıklanabilir derin öğrenme ile fundus görüntülerinden DR şiddet derecelendirmesi (TÜBİTAK 2209-A)"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

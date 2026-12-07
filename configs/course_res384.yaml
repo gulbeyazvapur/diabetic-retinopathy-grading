@@ -1,0 +1,9 @@
+# Çözünürlük deneyi: R-FL, 1.740 görüntülük eğitim listesi (course_rfl_stage12), 224×224 ve 384×384.
+# Eğitim ayarları pilot1200 / course_rfl_stage12 ile aynıdır. Her koşu scripts/course_res384.py tarafından
+# şu üç değer komut satırından verilerek başlatılır: paths.output, data.img_size, seed.
+# Ön işleme (iki çözünürlükte aynı): orijinal tam çözünürlük → siyah kenar kırpma → kare dolgu →
+# tek adımda INTER_AREA ile hedef boyut (önbellek = girdi boyutu; DataLoader'daki Resize özdeşliktir).
+extends: pilot1200.yaml
+
+paths:
+  output: outputs/course_res384

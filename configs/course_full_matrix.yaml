@@ -1,0 +1,7 @@
+# Ders teslimi: 12 koşullu tam matris (3 omurga × CE / WCE / Focal / CORAL).
+# Veri, bölmeler, ön işleme ve eğitim ayarları pilot1200 ile BİREBİR aynıdır (bu dosya yalnızca
+# çıktı klasörünü değiştirir). R-CE ve R-CORAL pilot ağırlıkları kopyalanarak yeniden kullanılır.
+extends: pilot1200.yaml
+
+paths:
+  output: outputs/course_full_matrix

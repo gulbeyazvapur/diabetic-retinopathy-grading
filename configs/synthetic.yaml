@@ -1,0 +1,22 @@
+# SENTETİK akış doğrulaması — sonuçlar bilimsel bulgu değildir.
+extends: base.yaml
+
+paths:
+  output: outputs/synthetic
+
+data:
+  eyepacs_labels: data/synthetic/eyepacs/trainLabels.csv
+  eyepacs_images: data/synthetic/eyepacs/train
+  aptos_labels: data/synthetic/aptos/train.csv
+  aptos_images: data/synthetic/aptos/train_images
+  cache_dir: data/processed/synthetic
+  workers: 2
+
+train:
+  pretrained: false     # sentetikte ağırlık indirmeye gerek yok
+  max_epochs: 2
+  num_workers: 0
+  batch_size: 8
+
+report:
+  n_boot: 300

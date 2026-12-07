@@ -1,0 +1,40 @@
+# Paylaşılan kopya: yalnızca kaynak kod, yapılandırma ve toplu özetler.
+
+# --- Python / ortam ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Kimlik bilgileri (asla commit edilmez) ---
+kaggle.json
+.kaggle/
+access_token
+.env
+.env.*
+*.pem
+*.key
+
+# --- Veri, görüntü, arşiv, ağırlık, önbellek ---
+data/
+*.zip
+*.zip.*
+*.7z
+*.jpeg
+*.jpg
+*.png
+*.tif
+*.tiff
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.log
+
+# --- Deney çıktıları: yalnızca Markdown özetleri ---
+outputs/**
+!outputs/**/
+!outputs/**/*.md

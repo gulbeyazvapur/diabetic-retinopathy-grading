@@ -1,0 +1,62 @@
+# Gerçek deney yapılandırması (EyePACS 2015 + APTOS 2019).
+# Bu dosyadaki tüm seçimler test sonuçları görülmeden sabitlenmiştir.
+seed: 42            # model/eğitim tohumu
+split_seed: 42      # hasta bölme tohumu
+
+paths:
+  output: outputs/real          # gerçek sonuçlar (sentetikten AYRI)
+
+data:
+  eyepacs_labels: data/raw/eyepacs/trainLabels.csv
+  eyepacs_images: data/raw/eyepacs/train
+  aptos_labels: data/raw/aptos/train.csv
+  aptos_images: data/raw/aptos/train_images
+  cache_dir: data/processed/real
+  cache_size: 256
+  img_size: 224
+  split_fractions: [0.70, 0.15, 0.15]
+  min_both_eyes_fraction: 0.9
+  dedup:                        # EyePACS↔APTOS kopya kuralı (dış test sonuçlarına bakmadan sabit)
+    phash_strict: 2             # imza-pHash Hamming ≤ 2 → çıkar
+    phash_candidate: 12         # Hamming ≤ 12 aday ...
+    ncc_threshold: 0.90         # ... ve yüksek geçiren NCC ≥ 0.90 → çıkar
+    top_k: 10
+  dedup_warn_fraction: 0.05
+  workers: 8
+  augment:                      # YALNIZCA EyePACS eğitim bölümü
+    hflip: true
+    rotation_deg: 15
+
+train:
+  pretrained: true
+  optimizer: adamw
+  lr: 1.0e-4
+  weight_decay: 1.0e-2
+  max_epochs: 30
+  early_stopping_patience: 5
+  plateau_factor: 0.5
+  plateau_patience: 2
+  selection_metric: mae         # val MAE en düşük; eşitlikte val QWK (önceden sabit)
+  batch_size: auto              # GPU ≥12 GB → 32, aksi 16; OOM'da yarıya
+  bs32_min_gpu_gb: 12
+  min_batch_size: 4
+  amp: true
+  deterministic: true
+  num_workers: 6
+  focal_gamma: 2.0
+
+smoke:                          # kısa uçtan uca kontrol (ResNet50 CE + CORAL)
+  max_epochs: 1
+  limit_train_batches: 20
+  limit_val_batches: 10
+  early_stopping_patience: 1
+
+eval:
+  batch_size: 32
+
+report:
+  n_boot: 2000
+  boot_seed: 2026
+
+gradcam:
+  n_per_category: 1             # evre × kategori başına görüntü

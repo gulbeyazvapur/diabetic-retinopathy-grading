@@ -1,0 +1,21 @@
+# 12 koşullu deney matrisi (PDF Tablo 1). Çalıştırma sırası: önce CE–CORAL çiftleri.
+backbones: [resnet50, densenet121, efficientnet_b0]
+losses: [ce, wce, focal, coral]
+conditions:
+  - {id: R-CE,     backbone: resnet50,        loss: ce,    head: softmax, priority: 1}
+  - {id: R-CORAL,  backbone: resnet50,        loss: coral, head: coral,   priority: 1}
+  - {id: D-CE,     backbone: densenet121,     loss: ce,    head: softmax, priority: 1}
+  - {id: D-CORAL,  backbone: densenet121,     loss: coral, head: coral,   priority: 1}
+  - {id: E-CE,     backbone: efficientnet_b0, loss: ce,    head: softmax, priority: 1}
+  - {id: E-CORAL,  backbone: efficientnet_b0, loss: coral, head: coral,   priority: 1}
+  - {id: R-WCE,    backbone: resnet50,        loss: wce,   head: softmax, priority: 2}
+  - {id: D-WCE,    backbone: densenet121,     loss: wce,   head: softmax, priority: 2}
+  - {id: E-WCE,    backbone: efficientnet_b0, loss: wce,   head: softmax, priority: 2}
+  - {id: R-FL,     backbone: resnet50,        loss: focal, head: softmax, priority: 2}
+  - {id: D-FL,     backbone: densenet121,     loss: focal, head: softmax, priority: 2}
+  - {id: E-FL,     backbone: efficientnet_b0, loss: focal, head: softmax, priority: 2}
+loss_details:
+  ce: "nn.CrossEntropyLoss()"
+  wce: "CrossEntropy(weight=N/(K*n_c)), n_c yalnızca EyePACS train"
+  focal: "Focal, gamma=2, alpha yok"
+  coral: "Cao vd. 2020; paylaşılan w + 4 bias; görevler y>0,y>1,y>2,y>3; λ_k=1; tahmin=#{σ>0.5}"
