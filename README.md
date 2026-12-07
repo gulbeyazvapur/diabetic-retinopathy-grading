@@ -18,20 +18,43 @@ Ayrıntılı plan: `outputs/plan_recall80/PLAN.md`.
 
 Referans model: APTOS'a ince ayarlı RETFound-Green, tohum 42 (`outputs/course_aptos_ft`). Bu model değiştirilmez.
 
-## Güncel durum (2026-12-01)
+## Güncel durum (2026-12-07)
 
-| İş | Durum |
-|---|---|
-| Kod: veri hazırlama, sızıntı denetimi, kopya taraması, eğitim, değerlendirme, rapor, Grad-CAM | ✅ yazıldı |
-| Torch gerektirmeyen kısımlar sentetik veriyle uçtan uca | ✅ çalıştırıldı, 13 test geçti |
-| Torch gerektiren kısımlar (eğitim, tahmin, Grad-CAM) | ⚠️ yalnızca sözdizimi/statik kontrol — geliştirme ortamında PyTorch yoktu |
-| Gerçek veri (EyePACS, APTOS) | ❌ indirilmedi |
-| 12 koşul eğitimi | **0/12** |
-| Gerçek metrik / Grad-CAM | üretilmedi |
+| İş | Durum | Rapor |
+|---|---|---|
+| Kod: veri hazırlama, sızıntı denetimi, kopya taraması, eğitim, değerlendirme, rapor, Grad-CAM | ✅ yazıldı | `src/`, `scripts/` |
+| Sentetik veriyle ilk akış kontrolleri | ✅ yapıldı. Sentetik görüntüler yalnızca kodun uçtan uca çalıştığını doğrulamak için kullanıldı; bilimsel sonuç değildir. | `outputs/synthetic/metrics/REPORT.md` |
+| Gerçek veri (EyePACS 2015, APTOS 2019) | ✅ yerelde indirildi ve kullanıldı. Ham veri bu depoda yok (aşağıya bakın). | — |
+| Pilot: ResNet50 CE ve CORAL | ✅ tamamlandı | `outputs/pilot1200/metrics/REPORT.md` |
+| **Ana deney: 12 koşul** (ResNet50, DenseNet121, EfficientNet-B0 × CE, WCE, Focal, CORAL) | ✅ **12/12 tamamlandı.** EyePACS alt kümesi: 600 hasta, 1.200 görüntü, hasta bazlı bölme (840/180/180 görüntü). APTOS dış testi: 500 görüntü seçildi, kopya taramasından sonra 498 kaldı. Her koşul için iç ve dış test metrikleri, CE–CORAL bootstrap karşılaştırmaları. | `outputs/course_full_matrix/metrics/REPORT.md` |
 
-`outputs/synthetic/` altındaki tüm sayılar **sentetik görüntüler + kural tabanlı sahte
-tahminlerden** gelir; yalnızca akışın çalıştığını gösterir. Gerçek sonuçlar `outputs/real/`
-altına yazılır.
+### Ana 12 deneyden sonraki ek deneyler
+
+Bunlar ana 12 koşulun parçası değildir. Ayrı ayrı planlandı ve raporlandı.
+
+| Grup | Konu | Rapor klasörleri (`outputs/`) |
+|---|---|---|
+| ResNet50 ek deneyleri | İleri evre odaklı ek değerlendirme; genişletilmiş eğitim kümeleri; 224 ↔ 384 px çözünürlük; evre 1 çeşitliliği; ağırlık seçim ölçütü; yardımcı ikili hedef; evre 0–1 ikili model; iki aşamalı karar kuralı; evre 1 analizi | `course_extended_eval`, `course_rfl_expanded`, `course_rfl_stage12`, `course_res384*`, `course_aux`, `course_bin01`, `course_twostage`, `course_grade1_analysis` |
+| **RETFound-Green deneyleri** | Fundusta önceden eğitilmiş ViT (RETFound-Green) ile EyePACS pilotları; APTOS'a ince ayar ve bunun EMA, ağırlıklı örnekleme ve tohum tekrarı varyantları; iki kaynaklı (APTOS + EyePACS) eğitim; EyePACS evre 0–1 hata incelemesi; 392 ↔ 512 px pilotu; referans + 512 px karar katmanı; yüksek çözünürlüklü bölge pilotu | `course_rfg`, `course_rfg_lr`, `course_aptos_ft*`, `course_mix`, `eyepacs_g01`, `course_res512`, `ref_512_layer`, `region_pilot` |
+
+- **Referans model:** APTOS'a ince ayarlı RETFound-Green, tohum 42. Kilitli APTOS testinde (940 görüntü, tek açılış):
+  - evre 1: 55/91 doğru (%60,4)
+  - genel doğruluk: 0,787
+  - Ayrıntı: `outputs/course_aptos_ft/OZET.md`.
+- **Sonraki denemeler:** Referanstan sonraki adayların hiçbiri önceden kaydedilen kabul ölçütlerini geçemedi; referans korunuyor. Ayrıntılar ilgili `OZET.md` dosyalarında.
+- **Ana hedef henüz sağlanmadı:** Her evrede recall ≥ %80 hedefine ulaşılmadı. En zayıf evre, evre 1.
+- **Bağımsız testler:** DeepDRiD ve bazı kilitli test kümeleri ilerideki değerlendirme için kapalı tutuluyor.
+
+### Bu depoda neler yok
+
+Bu depo paylaşım için hazırlanmış temiz bir kopyadır. İçinde yalnızca kaynak kod, yapılandırmalar ve toplu deney özetleri (`outputs/**/*.md`) var. Şunlar bilerek eklenmedi:
+
+- **Ham veri ve arşivler:** EyePACS ve APTOS görüntüleri ile etiket dosyaları. Yarışma lisansları görüntülerin yeniden dağıtımına izin vermez. Veri, Kaggle'dan ayrıca indirilmelidir.
+- **Kayıtlar:** Manifestler, bölme listeleri, hasta ve görüntü kimlikleri, görüntü bazlı tahminler.
+- **Görseller:** Fundus görselleri, Grad-CAM görüntüleri ve figürler.
+- **Model ve önbellek dosyaları:** Model ağırlıkları, önbellekler, ara çıktılar (CSV/JSON).
+
+Özetlerde geçen bu tür dosya adları yereldeki çıktılara işaret eder ve bu depoda bulunmaz.
 
 ## Kurulum
 
