@@ -37,12 +37,13 @@ Bunlar ana 12 koşulun parçası değildir. Ayrı ayrı planlandı ve raporland�
 | ResNet50 ek deneyleri | İleri evre odaklı ek değerlendirme; genişletilmiş eğitim kümeleri; 224 ↔ 384 px çözünürlük; evre 1 çeşitliliği; ağırlık seçim ölçütü; yardımcı ikili hedef; evre 0–1 ikili model; iki aşamalı karar kuralı; evre 1 analizi | `course_extended_eval`, `course_rfl_expanded`, `course_rfl_stage12`, `course_res384*`, `course_aux`, `course_bin01`, `course_twostage`, `course_grade1_analysis` |
 | **RETFound-Green deneyleri** | Fundusta önceden eğitilmiş ViT (RETFound-Green) ile EyePACS pilotları; APTOS'a ince ayar ve bunun EMA, ağırlıklı örnekleme ve tohum tekrarı varyantları; iki kaynaklı (APTOS + EyePACS) eğitim; EyePACS evre 0–1 hata incelemesi; 392 ↔ 512 px pilotu; referans + 512 px karar katmanı; yüksek çözünürlüklü bölge pilotu | `course_rfg`, `course_rfg_lr`, `course_aptos_ft*`, `course_mix`, `eyepacs_g01`, `course_res512`, `ref_512_layer`, `region_pilot` |
 
-- **Referans model:** APTOS'a ince ayarlı RETFound-Green, tohum 42. Kilitli APTOS testinde (940 görüntü, tek açılış):
-  - evre 1: 55/91 doğru (%60,4)
-  - genel doğruluk: 0,787
+- **Referans model:** APTOS'a ince ayarlı RETFound-Green, tohum 42. Kilitli APTOS testinde (940 görüntü, tek açılış), **önceden sabitlenen eşikli kuralla** değerlendirildi:
+  - **Kural:** APTOS doğrulama kümesinden belirlenen eşik (0,1290). Eşik, test açılmadan önce `FROZEN.json` dosyasına kaydedildi.
+  - **Sonuç:** evre 1'de 55/91 doğru (%60,4); genel doğruluk %78,7.
+  - **En yüksek skor kuralı** bu testte önceden belirlenmemişti; sonuçları yalnızca keşifsel olarak raporlandı.
   - Ayrıntı: `outputs/course_aptos_ft/OZET.md`.
 - **Sonraki denemeler:** Referanstan sonraki adayların hiçbiri önceden kaydedilen kabul ölçütlerini geçemedi; referans korunuyor. Ayrıntılar ilgili `OZET.md` dosyalarında.
-- **Ana hedef henüz sağlanmadı:** Her evrede recall ≥ %80 hedefine ulaşılmadı. En zayıf evre, evre 1.
+- **Ana hedef henüz sağlanmadı:** Her evrede recall ≥ %80 hedefine ulaşılmadı. EyePACS yeni doğrulama kümesinde (427 görüntü) en zayıf evre evre 1: referans 61 görüntünün 3'ünü doğru buluyor (`outputs/eyepacs_g01/OZET.md`).
 - **Bağımsız testler:** DeepDRiD ve bazı kilitli test kümeleri ilerideki değerlendirme için kapalı tutuluyor.
 
 ### Bu depoda neler yok
@@ -190,9 +191,9 @@ scaler, RNG durumları), `DONE.json`.
 configs/            base.yaml (gerçek), synthetic.yaml, experiments.yaml (12 koşul)
 src/drgrade/        kaynak kod
 scripts/            komut satırı araçları
-tests/              test_core.py (torch'suz), test_torch.py (torch varsa)
-outputs/real/       env/ manifests/ dedup/ runs/ frozen/ predictions/ metrics/ figures/
-outputs/synthetic/  aynı düzen — YALNIZCA akış doğrulaması
+tests/              test_torch.py (torch varsa)
+outputs/<deney>/    deney özetleri ve planlar (yalnızca Markdown)
+outputs/synthetic/  metrics/REPORT.md — YALNIZCA akış doğrulaması
 ```
 
 ## Bilinen sınırlılıklar
