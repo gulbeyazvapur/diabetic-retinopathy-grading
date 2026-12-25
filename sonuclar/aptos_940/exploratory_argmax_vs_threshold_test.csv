@@ -1,0 +1,17 @@
+,"esikli (0,1290; sabitlenmis)",en_yuksek_skor (KESIFSEL)
+evre0_dogru,430/489,476/489
+evre1_dogru,55/91,54/91
+evre2_dogru,204/242,204/242
+evre3_dogru,19/45,19/45
+evre4_dogru,32/73,32/73
+evre2->0,0,0
+evre2->1,20,20
+evre2->0-1,20,20
+evre3->0,0,0
+evre3->1,0,0
+evre3->0-1,0,0
+evre4->0,0,1
+evre4->1,2,1
+evre4->0-1,2,2
+evre0->1,58/489,12/489
+dogruluk,740/940 (0.787),785/940 (0.835)

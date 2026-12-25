@@ -1,0 +1,55 @@
+{
+  "locked_at": "2026-12-06 20:29:38",
+  "split_seed": 2034,
+  "fractions": {
+    "train": 0.45,
+    "val": 0.15,
+    "test": 0.4
+  },
+  "sha256": {
+    "train": "c3621eae91714caaba2419d4f48b3c98a2fa08302d7a9fbbc8f84bc603d14ed9",
+    "val": "32cfcb8b8442756ae73e81e18dea9ff575bb3dea6ee10a7c94c45ffbac229447",
+    "test": "2f820ba32a3fbb6a31c172224372376bc18cb34a63d4e818c4107502c9d36106"
+  },
+  "counts": {
+    "baslangic": {
+      "0": 1299,
+      "1": 260,
+      "2": 684,
+      "3": 138,
+      "4": 207
+    },
+    "kalite_disi": 0,
+    "acilmis_veriyle_kopya": 129,
+    "ic_kopya_veya_celiski_cikarilan": 109,
+    "kalan": {
+      "0": 1222,
+      "1": 228,
+      "2": 606,
+      "3": 112,
+      "4": 182
+    },
+    "train": {
+      "0": 550,
+      "1": 103,
+      "2": 273,
+      "3": 50,
+      "4": 82
+    },
+    "val": {
+      "0": 183,
+      "1": 34,
+      "2": 91,
+      "3": 17,
+      "4": 27
+    },
+    "test": {
+      "0": 489,
+      "1": 91,
+      "2": 242,
+      "3": 45,
+      "4": 73
+    }
+  },
+  "note": "test listesi kilitlendi; ağırlık ve eşikler test açılmadan FROZEN.json'a yazılacak; APTOS'ta hasta kimliği yok"
+}

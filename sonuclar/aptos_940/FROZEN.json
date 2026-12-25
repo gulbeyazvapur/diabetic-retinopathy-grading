@@ -1,0 +1,25 @@
+{
+  "frozen_at": "2026-12-06 20:37:33",
+  "checkpoints_sha256": {
+    "mevcut": "6db1a159ccf8ef48aeb7fdde880c3eae42b2f8872e133acf489f8e9aa3104dea",
+    "ince_ayarli": "bf4829fac23a61a6a85db8d781bf75ab12f454fd393b381d44ddcca9434fc8c2"
+  },
+  "conditions": {
+    "1_mevcut_EyePACS_esigi": {
+      "model": "mevcut",
+      "threshold": 0.4445648491382599
+    },
+    "2_mevcut_APTOS_dogrulama_esigi": {
+      "model": "mevcut",
+      "threshold": 0.4325427711009979
+    },
+    "3_ince_ayarli_APTOS_dogrulama_esigi": {
+      "model": "ince_ayarli",
+      "threshold": 0.12896332144737244
+    }
+  },
+  "threshold_rule": "argmax∈{0,1} ise s=p1/(p0+p1) ≥ eşik → 1, değilse 0; argmax∈{2,3,4} değişmez. APTOS eşiği: doğrulama evre 0'da FA ≤ %10",
+  "preprocessing": "orijinal → siyah kenar kırpma → kare dolgu → INTER_AREA 392×392; normalizasyon 0,5/0,5",
+  "test_sha256": "2f820ba32a3fbb6a31c172224372376bc18cb34a63d4e818c4107502c9d36106",
+  "note": "test tahmini alınmadan sabitlendi; test sonucuna göre değiştirilmez"
+}

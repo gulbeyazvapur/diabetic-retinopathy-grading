@@ -1,0 +1,83 @@
+{
+  "rule": {
+    "exact": "MD5(dosya baytları) eşitliği",
+    "signature": "fundus kırp → 128² → iç %60 kare → yüksek geçiren (σ=boyut/20) → 64²",
+    "perceptual_strict": "imza-pHash(64 bit) Hamming ≤ 2",
+    "perceptual_plus_visual": "Hamming ≤ 12 (top-10) ve NCC ≥ 0.9"
+  },
+  "n_eyepacs_scanned": 1200,
+  "n_aptos_before": 500,
+  "n_aptos_after": 498,
+  "n_removed": 2,
+  "removed_by_reason": {
+    "phash<=2": 2
+  },
+  "class_counts_before": {
+    "0": 247,
+    "1": 51,
+    "2": 136,
+    "3": 26,
+    "4": 40
+  },
+  "class_counts_after": {
+    "0": 245,
+    "1": 51,
+    "2": 136,
+    "3": 26,
+    "4": 40
+  },
+  "removed_by_class": {
+    "0": 2,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0
+  },
+  "nearest_hamming_histogram_0_32": [
+    0,
+    0,
+    2,
+    0,
+    16,
+    0,
+    32,
+    0,
+    55,
+    0,
+    79,
+    0,
+    64,
+    0,
+    77,
+    0,
+    76,
+    0,
+    73,
+    0,
+    22,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "max_ncc_quantiles": {
+    "0.5": 0.3814,
+    "0.9": 0.5477,
+    "0.99": 0.6428,
+    "1.0": 0.6675
+  },
+  "warnings": [],
+  "eyepacs_cross_split_near_duplicates_info": {
+    "rule": "Hamming ≤ 2, farklı hasta ve farklı bölüm",
+    "n_pairs": 6,
+    "note": "Yalnızca bilgi; bölmeyi değiştirmez. Sayı yüksekse elle incelenmeli."
+  }
+}
